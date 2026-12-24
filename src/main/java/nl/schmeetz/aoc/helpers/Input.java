@@ -3,6 +3,7 @@ package nl.schmeetz.aoc.helpers;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class Input {
@@ -36,6 +37,14 @@ public class Input {
             return Files.readString(getFileAsPath()).trim();
         } catch (final IOException e) {
             throw new RuntimeException("Failed to execute Files.readString()", e);
+        }
+    }
+
+    public static List<String> getAsList() {
+        try {
+            return Files.readAllLines(getFileAsPath());
+        } catch (final IOException e) {
+            throw new RuntimeException("Failed to execute Files.lines()", e);
         }
     }
 }
