@@ -3,12 +3,10 @@ package nl.schmeetz.aoc.y2026;
 import nl.schmeetz.aoc.helpers.Day;
 import nl.schmeetz.aoc.helpers.Input;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @SuppressWarnings("unused") // The class is instantiated and called from the Starter.java class
-public class Day8 implements Day {
+public class Day8 extends Day {
 
     private static final String SEED = "Seed";
     private static final String PASSWORD_START = "Password start";

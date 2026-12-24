@@ -2,7 +2,8 @@ package nl.schmeetz.aoc;
 
 import nl.schmeetz.aoc.helpers.Day;
 import nl.schmeetz.aoc.helpers.Metadata;
-import nl.schmeetz.aoc.helpers.ConsolePrinter;
+import nl.schmeetz.aoc.helpers.Part;
+import nl.schmeetz.aoc.helpers.Print;
 
 public class Starter {
 
@@ -11,18 +12,11 @@ public class Starter {
         Metadata.DAY = Integer.parseInt(args[1]);
         Metadata.YEAR = Integer.parseInt(args[2]);
 
-        final var part = Integer.parseInt(args[3]);
+        final var part = Part.parse(args[3]);
 
         try {
-            ConsolePrinter.printDayStart(part);
-
-
-            switch (part) {
-                case 0 -> getDay().fullDay();
-                case 1 -> ConsolePrinter.printPartOne(getDay().partOne());
-                case 2 -> ConsolePrinter.printPartTwo(getDay().partTwo());
-                default -> throw new IllegalArgumentException("No more than two parts per day!");
-            }
+            Print.startDay(part);
+            getDay().run(part);
         } catch (final Exception e) {
             throw new RuntimeException(e);
         }

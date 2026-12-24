@@ -9,7 +9,7 @@ import nl.schmeetz.aoc.helpers.Day;
 import nl.schmeetz.aoc.helpers.Input;
 
 @SuppressWarnings("unused") // The class is instantiated and called from the Starter.java class
-public class Day1 implements Day {
+public class Day1 extends Day {
 
     @Override
     public Object partOne() {

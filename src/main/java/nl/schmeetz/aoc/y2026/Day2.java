@@ -6,7 +6,7 @@ import nl.schmeetz.aoc.helpers.Input;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("unused") // The class is instantiated and called from the Starter.java class
-public class Day2 implements Day {
+public class Day2 extends Day {
 
     private static final String COLORS = "roygbv";
     private static final int CYCLE = COLORS.length();

@@ -1,14 +1,23 @@
 package nl.schmeetz.aoc.helpers;
 
-public interface Day {
+public abstract class Day {
 
-    default void fullDay() {
-        ConsolePrinter.printPartOne(partOne());
-        ConsolePrinter.printPartTwo(partTwo());
+    public final void run(final Part part) {
+        switch (part) {
+            case Part.FULL -> fullDay();
+            case Part.ONE -> Print.result(partOne(), part);
+            case Part.TWO -> Print.result(partTwo(), part);
+            default -> throw new IllegalArgumentException("No more than two parts per day!");
+        }
     }
 
-    Object partOne();
+    protected void fullDay() {
+        Print.result(partOne(), Part.ONE);
+        Print.result(partTwo(), Part.TWO);
+    }
 
-    Object partTwo();
+    protected abstract Object partOne();
+
+    protected abstract Object partTwo();
 
 }
