@@ -1,28 +1,22 @@
 package nl.schmeetz.aoc.y2026;
 
+import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.BitSet;
 import java.util.List;
-import java.util.Set;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.Queue;
 
 import nl.schmeetz.aoc.helpers.Day;
 import nl.schmeetz.aoc.helpers.Input;
-import nl.schmeetz.aoc.log.Logger;
 import nl.schmeetz.aoc.y2026.day5.Instruction;
 
 @SuppressWarnings("unused") // The class is instantiated and called from the Starter.java class
 public class Day5 extends Day {
 
-    private static final Logger<Day5> LOG = Logger.getLogger(Day5.class);
-
     private static final String DELIMITER = " ";
+    private static final int MAX_KNOWN_VALUE = 9999;
 
     private final List<Instruction> providedInstructions;
-    private Set<String> newValues;
-    private Set<String> knownValues;
 
     public Day5() {
         this.providedInstructions = Arrays.stream(Input.getAsSplitString(DELIMITER))
@@ -37,42 +31,39 @@ public class Day5 extends Day {
 
     @Override
     protected Object partOne() {
-        this.newValues = new HashSet<>(Set.of("0"));
-        this.knownValues = new HashSet<>(Set.of("0"));
+        return calculateSumReachableValues(3);
+    }
+
+    private long calculateSumReachableValues(final int maxPresses) {
+        final var knownOutcomes = new BitSet(MAX_KNOWN_VALUE);
+        knownOutcomes.set(0);
+
+        final var inputQueue = new ArrayDeque<>(List.of(0));
 
         int press = 1;
-        do {
-            executeLoop();
+        while (press <= maxPresses && !inputQueue.isEmpty()) {
+            for (int remaining = inputQueue.size(); remaining > 0; remaining--) {
+                pressAllButtons(inputQueue.poll(), inputQueue, knownOutcomes);
+            }
             press++;
-        } while (press <= 3);
+        }
 
-        return knownValues.stream().mapToLong(Long::parseLong).sum();
+        return knownOutcomes.stream().sum();
     }
 
-    private void executeLoop() {
-        final var results = providedInstructions.stream()
-                .flatMap(instr -> pressForValues(newValues, instr))
-                .filter(Predicate.not(knownValues::contains))
-                .collect(Collectors.toSet());
+    private void pressAllButtons(final Integer input, final Queue<Integer> inputQueue, final BitSet knownOutcomes) {
+        for (final var instruction : providedInstructions) {
+            final var result = instruction.execute(input);
 
-        newValues.clear();
-        newValues.addAll(results);
-        knownValues.addAll(results);
-    }
-
-    private Stream<String> pressForValues(final Set<String> values, final Instruction instruction) {
-        return values.stream().map(instruction::execute);
+            if (!knownOutcomes.get(result)) {
+                knownOutcomes.set(result);
+                inputQueue.add(result);
+            }
+        }
     }
 
     @Override
     protected Object partTwo() {
-        this.newValues = new HashSet<>(Set.of("0"));
-        this.knownValues = new HashSet<>(Set.of("0"));
-
-        do {
-            executeLoop();
-        } while (!newValues.isEmpty());
-
-        return knownValues.stream().mapToLong(Long::parseLong).sum();
+        return calculateSumReachableValues(Integer.MAX_VALUE);
     }
 }

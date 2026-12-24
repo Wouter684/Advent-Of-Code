@@ -15,11 +15,10 @@ public class Replace implements Instruction {
     }
 
     @Override
-    public String executeImpl(final String value) {
-        if (ZERO.equals(value) && !ZERO.equals(from)) {
-            return value;
-        }
+    public int executeImpl(final int value) {
+        final var str = String.valueOf(value);
+        final var replaced = str.replace(from, to);
 
-        return value.replace(from, to);
+        return Integer.parseInt(replaced);
     }
 }

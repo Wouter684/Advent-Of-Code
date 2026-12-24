@@ -2,18 +2,14 @@ package nl.schmeetz.aoc.y2026.day5;
 
 public class Append implements Instruction {
 
-    private final String appendix;
+    private final int appendix;
 
     public Append(final String appendix) {
-        this.appendix = appendix;
+        this.appendix = Integer.parseInt(appendix);
     }
 
     @Override
-    public String executeImpl(final String value) {
-        if (ZERO.equals(value)) {
-            return appendix;
-        }
-
-        return value + appendix;
+    public int executeImpl(final int value) {
+        return (value * 10) + appendix;
     }
 }

@@ -3,11 +3,9 @@ package nl.schmeetz.aoc.y2026.day5;
 public class Octal implements Instruction {
 
     @Override
-    public String executeImpl(final String value) {
-        if (ZERO.equals(value)) {
-            return value;
-        }
+    public int executeImpl(final int value) {
+        final var octal = Integer.toOctalString(value);
 
-        return Long.toOctalString(Long.parseLong(value));
+        return Integer.parseInt(octal);
     }
 }

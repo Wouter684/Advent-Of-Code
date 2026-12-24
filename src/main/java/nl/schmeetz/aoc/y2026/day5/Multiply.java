@@ -2,21 +2,14 @@ package nl.schmeetz.aoc.y2026.day5;
 
 public class Multiply implements Instruction {
 
-    private final long multiplyBy;
+    private final int multiplyBy;
 
     public Multiply(final String multiplyBy) {
-        this.multiplyBy = Long.parseLong(multiplyBy.substring(1));
+        this.multiplyBy = Integer.parseInt(multiplyBy.substring(1));
     }
 
     @Override
-    public String executeImpl(final String value) {
-        if (ZERO.equals(value)) {
-            return value;
-        }
-
-        final var parsedValue = Long.parseLong(value);
-
-        final var multiplied = parsedValue * multiplyBy;
-        return String.valueOf(multiplied);
+    public int executeImpl(final int value) {
+        return value * multiplyBy;
     }
 }

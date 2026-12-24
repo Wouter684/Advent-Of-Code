@@ -2,33 +2,23 @@ package nl.schmeetz.aoc.y2026.day5;
 
 public interface Instruction {
 
-    String IS_APPEND = "\\d";
-    String IS_MULTIPLY = "\\*\\d";
-    String IS_DIVIDE = "/\\d";
-    String IS_REPLACE = "\\d->\\d";
+    String IS_APPEND = "\\d+";
+    String IS_MULTIPLY = "\\*\\d+";
+    String IS_DIVIDE = "/\\d+";
+    String IS_REPLACE = "\\d+->\\d+";
     String IS_OCTAL = "oct";
     String IS_BKSP = "bksp";
-    
-    String ZERO = "0";
 
-    default String execute(final String value) {
-        final var result = normalize(executeImpl(value));
+    default int execute(final int value) {
+        final var result = executeImpl(value);
 
-        if (result.length() > 4) {
+        if (result >= 10_000) {
             return value;
         }
         return result;
     }
 
-    private String normalize(final String value) {
-        if (value.length() == 1) {
-            return value;
-        }
-
-        return value.replaceFirst("^0+", "");
-    }
-
-    String executeImpl(final String value);
+    int executeImpl(final int value);
 
     static Instruction getFrom(final String instruction) {
         if (instruction.matches(IS_APPEND))
