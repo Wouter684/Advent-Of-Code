@@ -1,0 +1,41 @@
+package nl.schmeetz.aoc.helpers;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
+public class Input {
+
+    private static final String EXAMPLE_FILE_DIRECTORY = "src/main/resources/y%d/examples/Day%d";
+    private static final String INPUT_FILE_DIRECTORY = "src/main/resources/y%d/inputs/Day%d";
+
+    private Input() {
+        // Static class
+    }
+
+    public static Stream<String> getAsStream() {
+        try {
+            return Files.lines(getFileAsPath());
+        } catch (final IOException e) {
+            throw new RuntimeException("Failed to execute Files.lines()", e);
+        }
+    }
+
+    private static Path getFileAsPath() {
+        final var fileName = Metadata.IS_EXAMPLE
+                ? EXAMPLE_FILE_DIRECTORY.formatted(Metadata.YEAR, Metadata.DAY)
+                : INPUT_FILE_DIRECTORY.formatted(Metadata.YEAR, Metadata.DAY);
+
+        System.out.printf("Using file %s%n%n", fileName);
+        return Path.of(fileName);
+    }
+
+    public static String getAsString() {
+        try {
+            return Files.readString(getFileAsPath()).trim();
+        } catch (final IOException e) {
+            throw new RuntimeException("Failed to execute Files.readString()", e);
+        }
+    }
+}
