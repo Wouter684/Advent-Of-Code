@@ -44,6 +44,10 @@ public class Input {
         }
     }
 
+    public static String[] getAsSplitString(final String delimiter) {
+        return getAsString().split(delimiter);
+    }
+
     public static List<String> getAsList() {
         try {
             return Files.readAllLines(getFileAsPath());
