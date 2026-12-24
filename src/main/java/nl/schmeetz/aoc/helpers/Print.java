@@ -1,23 +1,26 @@
 package nl.schmeetz.aoc.helpers;
 
+import nl.schmeetz.aoc.log.Logger;
+
 public final class Print {
+
+    private static final String LINE = "=====================================";
+
+    private static final Logger<Print> LOG = Logger.getLogger(Print.class);
 
     private Print() {
         // Static class
     }
 
     public static void startDay(final Part part) {
-        System.out.println("=====================================");
-        System.out.printf(
-                "Running part %s of day %d%n",
-                part,
-                Metadata.DAY);
-        System.out.println("=====================================");
+        LOG.trivial(LINE);
+        LOG.info("Running part {0} of day {1}", part, Metadata.DAY);
+        LOG.trivial(LINE);
     }
 
     public static void result(final Object result, final Part part) {
-        System.out.printf("Part %s result: %s%n", part, getStringOrNoResult(result));
-        System.out.println("=====================================");
+        LOG.info("Part {0} result: {1}", part, getStringOrNoResult(result));
+        LOG.trivial(LINE);
     }
 
     private static String getStringOrNoResult(final Object result) {

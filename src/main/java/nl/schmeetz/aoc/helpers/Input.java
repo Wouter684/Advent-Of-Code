@@ -6,10 +6,14 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
 
+import nl.schmeetz.aoc.log.Logger;
+
 public class Input {
 
     private static final String EXAMPLE_FILE_DIRECTORY = "src/main/resources/y%d/examples/Day%d";
     private static final String INPUT_FILE_DIRECTORY = "src/main/resources/y%d/inputs/Day%d";
+
+    private static final Logger<Input> LOG = Logger.getLogger(Input.class);
 
     private Input() {
         // Static class
@@ -28,7 +32,7 @@ public class Input {
                 ? EXAMPLE_FILE_DIRECTORY.formatted(Metadata.YEAR, Metadata.DAY)
                 : INPUT_FILE_DIRECTORY.formatted(Metadata.YEAR, Metadata.DAY);
 
-        System.out.printf("Using file %s%n%n", fileName);
+        LOG.debug("Using file {0}", fileName);
         return Path.of(fileName);
     }
 
