@@ -51,4 +51,25 @@ public class Input {
             throw new RuntimeException("Failed to execute Files.lines()", e);
         }
     }
+
+    public static char[][] getAs2DCharArray() {
+        final var inputList = getAsList();
+
+        final var width = inputList.getFirst().length();
+        final var height = inputList.size();
+        final var charArray = new char[width][height];
+
+        LOG.debug("Width: {0}", width);
+        LOG.debug("Height: {0}", height);
+
+        for (int y = 0; y < height; y++) {
+            final var line = inputList.get(y);
+
+            for (int x = 0; x < width; x++) {
+                charArray[y][x] = line.charAt(x);
+            }
+        }
+
+        return charArray;
+    }
 }
